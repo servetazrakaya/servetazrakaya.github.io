@@ -48,7 +48,14 @@
   .details p { margin: 0 0 10px; }
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   li { background: #dfe8fb; color: var(--dark); font-size: 0.95rem; font-weight: 600; padding: 5px 13px; border-radius: 6px; }
-  .details ul { margin-top: 18px; }
+  summary { display: inline-block; list-style: none; cursor: pointer; background: var(--pop); color: var(--dark); font-weight: 700; padding: 9px 18px; border-radius: 8px; margin-top: 8px; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: #ffd971; }
+  summary:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+  details[open] summary { margin-bottom: 18px; }
+  .opened, details[open] .closed { display: none; }
+  details[open] .opened { display: inline; }
+  article:has(details[open]) .picture { align-self: start; height: 260px; }
 
   #skills { background: #fff; }
   .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
@@ -59,7 +66,7 @@
 
   @media (max-width: 720px) {
     article, .about { grid-template-columns: 1fr; }
-    .picture { min-height: 200px; }
+    .picture, article:has(details[open]) .picture { min-height: 200px; height: 200px; }
     .picture svg { width: 56%; }
     .details { padding: 24px; }
     .intro { padding: 40px 0 64px; }
@@ -84,14 +91,14 @@
       <div class="about">
         <div>
           <h2>About me</h2>
-          <p>My name is Servet Azra Kaya, and I am currently a senior double majoring in Mechanical and Aerospace Engineering at Case Western Reserve University. I like to design, build and analyze.</p>
-          <p>I'm looking for a full-time position in the industry. Thanks for checking out my portfolio!</p>
+          <p>My name is Servet Azra Kaya, and I am a senior double majoring in Mechanical and Aerospace Engineering at Case Western Reserve University.</p>
+          <p>I like to design, build and analyze. Currently, I'm looking for a full-time position in the industry. Thanks for checking out my portfolio. Please feel free to reach out!</p>
         </div>
         <div>
           <img src="picture.jpg" alt="Photo of Servet Azra Kaya" style="width:100%; max-width:300px; aspect-ratio:4/5; object-fit:cover; border-radius:12px; display:block; margin-bottom:24px;">
           <div class="reach">
-            <p><strong>Email</strong><br><a href="mailto:you@example.com">you@example.com</a></p>
-            <p><strong>LinkedIn</strong><br><a href="https://www.linkedin.com/in/your-profile">linkedin.com/in/your-profile</a></p>
+            <p><strong>Email</strong><br><a href="mailto:servetazra.kaya@case.edu">servetazra.kaya@case.edu</a></p>
+            <p><strong>LinkedIn</strong><br><a href="https://www.linkedin.com/in/servet-azra-kaya">linkedin.com/in/servet-azra-kaya</a></p>
           </div>
         </div>
       </div>
@@ -115,10 +122,13 @@
       </div>
       <div class="details">
         <h3>Python FEA Model for FR3 Link 5</h3>
-        <p><strong>Problem:</strong> What needed solving?</p>
-        <p><strong>What I did:</strong> Your part of the work.</p>
-        <p><strong>Result:</strong> What happened? Use a number if you have one.</p>
-        <ul><li>Tool one</li><li>Tool two</li></ul>
+        <!-- SHORT TEXT: always shows on the card -->
+        <p>Short description goes here.</p>
+        <details>
+          <summary><span class="closed">Click to see details</span><span class="opened">Hide details</span></summary>
+          <!-- FULL TEXT: shows after clicking. Copy the <p> line to add more paragraphs -->
+          <p>Full explanation goes here.</p>
+        </details>
       </div>
     </article>
     
@@ -129,10 +139,13 @@
       </div>
       <div class="details">
         <h3>Resin 3D-Printed UAV Propellers for Enhanced Aerodynamics</h3>
-        <p><strong>Problem:</strong> What needed solving?</p>
-        <p><strong>What I did:</strong> Your part of the work.</p>
-        <p><strong>Result:</strong> What happened? Use a number if you have one.</p>
-        <ul><li>Tool one</li><li>Tool two</li></ul>
+        <!-- SHORT TEXT: always shows on the card -->
+        <p>Short description goes here.</p>
+        <details>
+          <summary><span class="closed">Click to see details</span><span class="opened">Hide details</span></summary>
+          <!-- FULL TEXT: shows after clicking. Copy the <p> line to add more paragraphs -->
+          <p>Full explanation goes here.</p>
+        </details>
       </div>
     </article>
 
@@ -143,10 +156,13 @@
       </div>
       <div class="details">
         <h3>Laser Powder Bed Fusion Specimen Design and Print</h3>
-        <p><strong>Problem:</strong> What needed solving?</p>
-        <p><strong>What I did:</strong> Your part of the work.</p>
-        <p><strong>Result:</strong> What happened? Use a number if you have one.</p>
-        <ul><li>Tool one</li><li>Tool two</li></ul>
+        <!-- SHORT TEXT: always shows on the card -->
+        <p>Short description goes here.</p>
+        <details>
+          <summary><span class="closed">Click to see details</span><span class="opened">Hide details</span></summary>
+          <!-- FULL TEXT: shows after clicking. Copy the <p> line to add more paragraphs -->
+          <p>Full explanation goes here.</p>
+        </details>
       </div>
     </article>
 
@@ -157,10 +173,13 @@
       </div>
       <div class="details">
         <h3>V-Twin Motorcycle Engine Design</h3>
-        <p><strong>Problem:</strong> What needed solving?</p>
-        <p><strong>What I did:</strong> Your part of the work.</p>
-        <p><strong>Result:</strong> What happened? Use a number if you have one.</p>
-        <ul><li>Tool one</li><li>Tool two</li></ul>
+        <!-- SHORT TEXT: always shows on the card -->
+        <p>Short description goes here.</p>
+        <details>
+          <summary><span class="closed">Click to see details</span><span class="opened">Hide details</span></summary>
+          <!-- FULL TEXT: shows after clicking. Copy the <p> line to add more paragraphs -->
+          <p>Full explanation goes here.</p>
+        </details>
       </div>
     </article>
 
@@ -171,10 +190,13 @@
       </div>
       <div class="details">
         <h3>Deep Learning Frameworks for Automated Segmentation of In-Situ Synchrotron X-ray Images During L-PBF</h3>
-        <p><strong>Problem:</strong> What needed solving?</p>
-        <p><strong>What I did:</strong> Your part of the work.</p>
-        <p><strong>Result:</strong> What happened? Use a number if you have one.</p>
-        <ul><li>Tool one</li><li>Tool two</li></ul>
+        <!-- SHORT TEXT: always shows on the card -->
+        <p>Short description goes here.</p>
+        <details>
+          <summary><span class="closed">Click to see details</span><span class="opened">Hide details</span></summary>
+          <!-- FULL TEXT: shows after clicking. Copy the <p> line to add more paragraphs -->
+          <p>Full explanation goes here.</p>
+        </details>
       </div>
     </article>
   </div>
